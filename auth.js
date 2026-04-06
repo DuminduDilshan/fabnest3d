@@ -1,6 +1,9 @@
 // Authentication handling for FABNEST 3D
 
-const API_URL = 'http://localhost:3000/api';
+// Use centralized API config if available, otherwise default to localhost
+const API_URL = typeof window.API_URL !== 'undefined' 
+  ? window.API_URL 
+  : 'http://localhost:3000/api';
 
 // Google Client ID - Loaded from google-config.js
 const GOOGLE_CLIENT_ID = typeof GOOGLE_CONFIG !== 'undefined' 
