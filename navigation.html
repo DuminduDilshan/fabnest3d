@@ -1,0 +1,223 @@
+<!-- Universal Navigation Component for FABNEST 3D -->
+<!-- Include this in all pages for consistent navigation -->
+
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" id="mobileCartLink" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Highlight active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+            document.querySelectorAll('[data-page]').forEach(link => {
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        }
+        
+        // User menu handler
+        window.handleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        // Toggle user dropdown menu
+        window.toggleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        };
+        
+        // Handle logout
+        window.handleLogout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.reload();
+            }
+        };
+        
+        // Update user menu button and cart
+        function updateNavigation() {
+            const user = localStorage.getItem('user');
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+            
+            if (user) {
+                const userData = JSON.parse(user);
+                const displayName = userData.name.split(' ')[0];
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                
+                // Update desktop menu
+                if (userMenuText) userMenuText.textContent = displayName;
+                if (userAvatar) {
+                    userAvatar.textContent = initials;
+                    userAvatar.style.display = 'flex';
+                }
+                
+                // Update mobile menu
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = displayName;
+                
+                // Show admin links for admin users
+                if (userData.role === 'admin') {
+                    if (adminLink) adminLink.style.display = 'block';
+                    if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                    if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // Not logged in
+                if (userMenuText) userMenuText.textContent = 'Login';
+                if (userAvatar) userAvatar.style.display = 'none';
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = 'Login';
+                
+                // Hide admin links
+                if (adminLink) adminLink.style.display = 'none';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'none';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'none';
+            }
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const navCartBadge = document.getElementById('navCartBadge');
+            const mobileNavCartCount = document.getElementById('mobileNavCartCount');
+            
+            if (navCartBadge) {
+                if (cartCount > 0) {
+                    navCartBadge.textContent = cartCount;
+                    navCartBadge.style.display = 'flex';
+                } else {
+                    navCartBadge.style.display = 'none';
+                }
+            }
+            
+            if (mobileNavCartCount) {
+                mobileNavCartCount.textContent = cartCount;
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenuContainer = document.getElementById('userMenuContainer');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuContainer && !userMenuContainer.contains(e.target)) {
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu) mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setActivePage();
+            updateNavigation();
+            
+            // Update cart badge periodically
+            setInterval(updateCartBadge, 1000);
+        });
+    })();
+</script>

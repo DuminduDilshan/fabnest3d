@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews - FABNEST 3D</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        body {
+            background: #0C0E12;
+            color: #FFFFFF;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .neon-text {
+            background: linear-gradient(90deg, #00FFFF 0%, #FF00FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .star-rating {
+            color: #FFD700;
+        }
+        
+        .star-empty {
+            color: #4B5563;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Universal Navigation Component for FABNEST 3D -->
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800 transition-transform duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="reviews.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="reviews">Reviews</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="reviews.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="reviews">Reviews</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Navbar show/hide on scroll
+        let lastScrollTop = 0;
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+        
+        // Set active page
+        const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+        document.querySelectorAll('[data-page]').forEach(link => {
+            if (link.getAttribute('data-page') === currentPage) {
+                link.classList.remove('text-white');
+                link.classList.add('text-cyan-400');
+            }
+        });
+    })();
+    
+    // User menu functions
+    function toggleUserMenu() {
+        const dropdown = document.getElementById('userDropdown');
+        if (dropdown) {
+            dropdown.classList.toggle('hidden');
+        }
+    }
+    
+    function handleUserMenu() {
+        const token = localStorage.getItem('token');
+        if (token) {
+            window.location.href = 'dashboard.html';
+        } else {
+            window.location.href = 'login.html';
+        }
+    }
+    
+    function handleLogout() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    }
+    
+    // Update navigation based on login status
+    (function updateNavigation() {
+        const token = localStorage.getItem('token');
+        const user = localStorage.getItem('user');
+        
+        if (token && user) {
+            const userData = JSON.parse(user);
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            
+            if (userMenuText) {
+                userMenuText.textContent = userData.name || 'Account';
+            }
+            
+            if (userAvatar) {
+                userAvatar.textContent = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+                userAvatar.style.display = 'flex';
+            }
+            
+            if (mobileUserMenuBtn) {
+                mobileUserMenuBtn.textContent = userData.name || 'Account';
+            }
+            
+            // Show admin links if user is admin
+            if (userData.role === 'admin') {
+                const adminLink = document.getElementById('adminLink');
+                const mobileAdminLink = document.getElementById('mobileAdminLink');
+                const adminDropdownLink = document.getElementById('adminDropdownLink');
+                
+                if (adminLink) adminLink.style.display = 'block';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+            }
+        }
+        
+        // Update cart badge
+        updateCartBadge();
+    })();
+    
+    // Update cart badge
+    function updateCartBadge() {
+        const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+        const badge = document.getElementById('navCartBadge');
+        const mobileBadge = document.getElementById('mobileNavCartCount');
+        
+        if (cart.length > 0) {
+            if (badge) {
+                badge.textContent = cart.length;
+                badge.style.display = 'flex';
+            }
+            if (mobileBadge) {
+                mobileBadge.textContent = cart.length;
+            }
+        } else {
+            if (badge) {
+                badge.style.display = 'none';
+            }
+            if (mobileBadge) {
+                mobileBadge.textContent = '0';
+            }
+        }
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        const userMenu = document.getElementById('userMenuContainer');
+        const dropdown = document.getElementById('userDropdown');
+        
+        if (userMenu && dropdown && !userMenu.contains(event.target)) {
+            dropdown.classList.add('hidden');
+        }
+    });
+</script>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-b from-gray-900 to-gray-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                <span class="neon-text">Customer Reviews</span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-8">See what our customers are saying about us</p>
+            <button onclick="openReviewModal()" class="bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                Write a Review
+            </button>
+        </div>
+    </section>
+
+    <!-- Reviews Grid -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Reviews will be loaded here dynamically -->
+            </div>
+            
+            <div id="no-reviews" class="text-center text-gray-500 py-20 hidden">
+                <p class="text-xl">No reviews yet. Be the first to leave a review!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-gray-900 rounded-lg p-8 max-w-md w-full border border-gray-700">
+            <h2 class="text-2xl font-bold mb-6 neon-text">Write a Review</h2>
+            
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-300 mb-2">Rating *</label>
+                    <div class="flex space-x-2 text-3xl">
+                        <span class="star cursor-pointer star-empty" data-rating="1" onclick="setRating(1)">★</span>
+                        <span class="star cursor-pointer star-empty" data-rating="2" onclick="setRating(2)">★</span>
+                        <span class="star cursor-pointer star-empty" data-rating="3" onclick="setRating(3)">★</span>
+                        <span class="star cursor-pointer star-empty" data-rating="4" onclick="setRating(4)">★</span>
+                        <span class="star cursor-pointer star-empty" data-rating="5" onclick="setRating(5)">★</span>
+                    </div>
+                    <input type="hidden" id="rating" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="flex items-center text-gray-300 cursor-pointer">
+                        <input type="checkbox" id="anonymous" class="mr-2 w-4 h-4 text-cyan-500 bg-gray-700 border-gray-600 rounded focus:ring-cyan-500">
+                        <span>Post anonymously</span>
+                    </label>
+                    <p class="text-xs text-gray-500 mt-1">Your review will be displayed as "Anonymous Customer"</p>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-300 mb-2">Your Review (Optional)</label>
+                    <textarea id="reviewText" rows="4" placeholder="Share your experience with FABNEST 3D..." class="w-full bg-gray-800 border border-gray-700 rounded px-4 py-2 text-white focus:outline-none focus:border-cyan-400"></textarea>
+                    <p class="text-xs text-gray-500 mt-1">You can submit with just a rating, or add a review for more detail</p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition">
+                        Submit Review
+                    </button>
+                    <button type="button" onclick="closeReviewModal()" class="flex-1 bg-gray-700 text-white px-6 py-2 rounded-full font-semibold hover:bg-gray-600 transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        let selectedRating = 0;
+
+        // Load reviews on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadReviews();
+            
+            // Check if user wants to write a review (from #write hash)
+            if (window.location.hash === '#write') {
+                openReviewModal();
+            }
+        });
+
+        async function loadReviews() {
+            try {
+                const response = await fetch('http://localhost:3000/api/reviews');
+                const reviews = await response.json();
+                
+                const approvedReviews = reviews.filter(r => r.status === 'approved');
+                const container = document.getElementById('reviews-container');
+                const noReviews = document.getElementById('no-reviews');
+                
+                if (approvedReviews.length === 0) {
+                    container.classList.add('hidden');
+                    noReviews.classList.remove('hidden');
+                    return;
+                }
+                
+                container.innerHTML = approvedReviews.map(review => `
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-6 border border-gray-700 hover:border-cyan-500 transition">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                ${review.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-cyan-400">${review.name}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="flex mb-3 text-xl">
+                            ${renderStars(review.rating)}
+                        </div>
+                        
+                        ${review.review ? `<p class="text-gray-400">"${review.review}"</p>` : '<p class="text-gray-500 italic">No written review</p>'}
+                        
+                        <p class="text-xs text-gray-600 mt-4">${new Date(review.created_at).toLocaleDateString()}</p>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+            }
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<span class="star-rating">★</span>';
+                } else {
+                    stars += '<span class="star-empty">★</span>';
+                }
+            }
+            return stars;
+        }
+
+        function setRating(rating) {
+            selectedRating = rating;
+            document.getElementById('rating').value = rating;
+            
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('star-empty');
+                    star.classList.add('star-rating');
+                } else {
+                    star.classList.remove('star-rating');
+                    star.classList.add('star-empty');
+                }
+            });
+        }
+
+        function openReviewModal() {
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Please log in to write a review.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            document.getElementById('reviewModal').classList.remove('hidden');
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.add('hidden');
+            document.getElementById('reviewForm').reset();
+            setRating(0);
+        }
+
+        async function submitReview(event) {
+            event.preventDefault();
+            
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Please log in to write a review.');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const isAnonymous = document.getElementById('anonymous').checked;
+            
+            const reviewData = {
+                rating: parseInt(document.getElementById('rating').value),
+                review: document.getElementById('reviewText').value,
+                anonymous: isAnonymous
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/api/reviews', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(reviewData)
+                });
+
+                if (response.ok) {
+                    alert('Thank you for your review!');
+                    closeReviewModal();
+                    // Don't reload reviews as they need admin approval
+                } else {
+                    alert('Failed to submit review. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error submitting review:', error);
+                alert('An error occurred. Please try again later.');
+            }
+        }
+    </script>
+
+    <!-- Footer -->
+    <!-- ========================================
+     FABNEST 3D - Standard Footer
+     Include this in all pages
+     ======================================== -->
+<footer class="bg-black border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center mb-4">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-10 w-auto">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    FABNEST 3D is one of Sri Lanka's most trusted providers, specializing in rapid prototyping, small batch production, and custom parts with advanced technology and premium materials.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.46 6c-.85.38-1.78.64-2.75.76 1-.6 1.76-1.55 2.12-2.68-.93.55-1.96.95-3.06 1.17-.88-.94-2.13-1.53-3.51-1.53-2.66 0-4.82 2.16-4.82 4.82 0 .38.04.75.13 1.1-4-.2-7.55-2.12-9.93-5.04-.42.72-.66 1.55-.66 2.44 0 1.67.85 3.15 2.14 4.01-.79-.02-1.53-.24-2.18-.6v.06c0 2.34 1.66 4.29 3.87 4.73-.4.11-.83.17-1.27.17-.31 0-.62-.03-.92-.08.62 1.94 2.42 3.36 4.55 3.4-1.67 1.31-3.77 2.09-6.05 2.09-.39 0-.78-.02-1.17-.07 2.18 1.4 4.77 2.21 7.55 2.21 9.06 0 14.01-7.5 14.01-14.01 0-.21 0-.42-.02-.63.96-.69 1.8-1.56 2.46-2.55z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">SERVICES</h3>
+                <ul class="space-y-3">
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Printing</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Modeling</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Custom Figurines</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Prototyping</a></li>
+                    <li><a href="models.html" class="text-gray-400 hover:text-white text-sm transition">3D Model Library</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">CONTACT</h3>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="mailto:fabnest3d@gmail.com" class="text-gray-400 hover:text-white text-sm transition block">
+                            fabnest3d@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+94742966243" class="text-gray-400 hover:text-white text-sm transition block">
+                            +94 74 296 6243
+                        </a>
+                    </li>
+                    <li class="text-gray-400 text-sm leading-relaxed">
+                        Colombo, Sri Lanka<br>
+                        Islandwide Delivery
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2025 FABNEST 3D. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="refund-policy.html" class="text-gray-500 hover:text-white text-sm transition">Refund Policy</a>
+                <a href="privacy-policy.html" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                <a href="terms-conditions.html" class="text-gray-500 hover:text-white text-sm transition">Terms & Conditions</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <a href="https://wa.me/94742966243" target="_blank" class="flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg hover:shadow-xl transition-all">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.3 5.077 4.592.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+</div>
+
+</body>
+</html>

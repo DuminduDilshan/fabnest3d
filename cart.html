@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FABNEST 3D</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0C0E12;
+            --neon-cyan: #00FFFF;
+            --neon-magenta: #FF00FF;
+            --accent-blue: #00AEEF;
+            --highlight-purple: #9C27FF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .neon-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cart-item {
+            background: rgba(27, 30, 37, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .quantity-btn {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: rgba(0, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+
+        .remove-btn {
+            background: rgba(255, 0, 100, 0.1);
+            border: 1px solid #ff6b9d;
+            color: #ff6b9d;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(255, 0, 100, 0.3);
+            transform: scale(1.05);
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .continue-shopping-btn {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .continue-shopping-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .summary-card {
+            background: rgba(27, 30, 37, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Universal Navigation Component for FABNEST 3D -->
+<!-- Include this in all pages for consistent navigation -->
+
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Highlight active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+            document.querySelectorAll('[data-page]').forEach(link => {
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        }
+        
+        // User menu handler
+        window.handleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        // Toggle user dropdown menu
+        window.toggleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        };
+        
+        // Handle logout
+        window.handleLogout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.reload();
+            }
+        };
+        
+        // Open cart
+        window.openCart = function() {
+            if (typeof window.openCart === 'undefined' || window.location.pathname.includes('marketplace')) {
+                window.location.href = 'marketplace.html#cart';
+            }
+        };
+        
+        // Update user menu button and cart
+        function updateNavigation() {
+            const user = localStorage.getItem('user');
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+            
+            if (user) {
+                const userData = JSON.parse(user);
+                const displayName = userData.name.split(' ')[0];
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                
+                // Update desktop menu
+                if (userMenuText) userMenuText.textContent = displayName;
+                if (userAvatar) {
+                    userAvatar.textContent = initials;
+                    userAvatar.style.display = 'flex';
+                }
+                
+                // Update mobile menu
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = displayName;
+                
+                // Show admin links for admin users
+                if (userData.role === 'admin') {
+                    if (adminLink) adminLink.style.display = 'block';
+                    if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                    if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // Not logged in
+                if (userMenuText) userMenuText.textContent = 'Login';
+                if (userAvatar) userAvatar.style.display = 'none';
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = 'Login';
+                
+                // Hide admin links
+                if (adminLink) adminLink.style.display = 'none';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'none';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'none';
+            }
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const navCartBadge = document.getElementById('navCartBadge');
+            const mobileNavCartCount = document.getElementById('mobileNavCartCount');
+            
+            if (navCartBadge) {
+                if (cartCount > 0) {
+                    navCartBadge.textContent = cartCount;
+                    navCartBadge.style.display = 'flex';
+                } else {
+                    navCartBadge.style.display = 'none';
+                }
+            }
+            
+            if (mobileNavCartCount) {
+                mobileNavCartCount.textContent = cartCount;
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenuContainer = document.getElementById('userMenuContainer');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuContainer && !userMenuContainer.contains(e.target)) {
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu) mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setActivePage();
+            updateNavigation();
+            
+            // Update cart badge periodically
+            setInterval(updateCartBadge, 1000);
+        });
+    })();
+</script>
+
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8" style="margin-top: 100px; min-height: calc(100vh - 200px);">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2">
+                <span class="neon-text">Shopping Cart</span>
+            </h1>
+            <p class="text-gray-400 text-lg">Review your items before checkout</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Side - Cart Items (2/3 width) -->
+            <div class="lg:col-span-2">
+                <!-- Shopping Cart Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-white">
+                        🛒 Your Items (<span id="cartItemCount">0</span>)
+                    </h2>
+                    <a href="marketplace.html" class="continue-shopping-btn">
+                        ← Continue Shopping
+                    </a>
+                </div>
+
+                <!-- Table Header -->
+                <div id="cartTableHeader" class="bg-gray-800 bg-opacity-50 rounded-t-lg p-4 mb-2" style="display: none;">
+                    <div class="flex items-center gap-4 text-sm font-semibold text-gray-400">
+                        <div class="w-8 text-center">#</div>
+                        <div class="flex-1">Product</div>
+                        <div class="w-40 text-center">Qty</div>
+                        <div class="w-32 text-right">Price</div>
+                        <div class="w-32 text-right">Subtotal</div>
+                        <div class="w-8"></div>
+                    </div>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cartItemsList">
+                    <!-- Cart items will be dynamically inserted here -->
+                </div>
+
+                <!-- Empty Cart Message -->
+                <div id="emptyCartMessage" class="text-center py-20" style="display: none;">
+                    <svg class="w-32 h-32 mx-auto mb-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <h3 class="text-3xl font-bold mb-3 text-gray-600">Your cart is empty</h3>
+                    <p class="text-gray-500 mb-8 text-lg">Start adding some awesome 3D printed products!</p>
+                    <a href="marketplace.html" class="continue-shopping-btn inline-block">Browse Marketplace</a>
+                </div>
+
+                <!-- Cart Actions -->
+                <div id="cartActions" class="flex justify-between items-center mt-6 pt-6 border-t border-gray-700" style="display: none;">
+                    <button onclick="emptyCart()" class="remove-btn flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        Clear Cart
+                    </button>
+                    <a href="marketplace.html" class="continue-shopping-btn">
+                        ← Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side - Cart Totals (1/3 width) -->
+            <div class="lg:col-span-1">
+                <div class="summary-card">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <span class="text-cyan-400">📊 Cart Totals</span>
+                    </h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between items-center text-gray-300 pb-3 border-b border-gray-700">
+                            <span class="text-sm">Subtotal:</span>
+                            <span class="font-semibold text-white">LKR <span id="totalWithoutTax">0.00</span></span>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300 pb-3 border-b border-gray-700">
+                            <span class="text-sm">Discount:</span>
+                            <span class="font-semibold text-white">LKR <span id="productTax">0.00</span></span>
+                        </div>
+                        <div class="flex justify-between items-center text-xl font-bold pt-4 pb-4 border-b-2 border-cyan-400">
+                            <span class="text-white">Total:</span>
+                            <span class="text-cyan-400">LKR <span id="grandTotal">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mb-6 p-3 bg-gray-800 rounded-lg">
+                        * Delivery charges calculated at checkout
+                    </p>
+
+                    <button id="checkoutBtn" onclick="proceedToCheckout()" class="checkout-btn w-full" disabled>
+                        Proceed to checkout
+                    </button>
+
+                    <div class="mt-6 pt-6 border-t border-gray-700">
+                        <button onclick="downloadQuotation(event)" class="w-full text-cyan-400 hover:text-cyan-300 text-sm flex items-center gap-2 justify-center transition bg-transparent border border-cyan-400 hover:bg-cyan-400 hover:bg-opacity-10 py-3 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                            </svg>
+                            Download Quotation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- ========================================
+     FABNEST 3D - Standard Footer
+     Include this in all pages
+     ======================================== -->
+<footer class="bg-black border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center mb-4">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-10 w-auto">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    FABNEST 3D is one of Sri Lanka's most trusted providers, specializing in rapid prototyping, small batch production, and custom parts with advanced technology and premium materials.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/fabnest.3d" target="_blank" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.40s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Fabnest3d" target="_blank" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@fabnest3d" target="_blank" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/share/1CLJyKvLxK/" target="_blank" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">SERVICES</h3>
+                <ul class="space-y-3">
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Printing</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Modeling</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Custom Figurines</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Prototyping</a></li>
+                    <li><a href="models.html" class="text-gray-400 hover:text-white text-sm transition">3D Model Library</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">CONTACT</h3>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="mailto:fabnest3d@gmail.com" class="text-gray-400 hover:text-white text-sm transition block">
+                            fabnest3d@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+94742966243" class="text-gray-400 hover:text-white text-sm transition block">
+                            +94 74 296 6243
+                        </a>
+                    </li>
+                    <li class="text-gray-400 text-sm leading-relaxed">
+                        Colombo, Sri Lanka<br>
+                        Islandwide Delivery
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2025 FABNEST 3D. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="refund-policy.html" class="text-gray-500 hover:text-white text-sm transition">Refund Policy</a>
+                <a href="privacy-policy.html" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                <a href="terms-conditions.html" class="text-gray-500 hover:text-white text-sm transition">Terms & Conditions</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <a href="https://wa.me/94742966243" target="_blank" class="flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg hover:shadow-xl transition-all">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.3 5.077 4.592.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+</div>
+
+
+<script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+
+    <script src="auth.js"></script>
+    <script>
+        let cart = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            updateCartDisplay();
+            updateNavCartBadge();
+            checkUserStatus();
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        });
+
+        // Check user login status and update navigation
+        function checkUserStatus() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+
+            console.log('Checking user status:', user);
+
+            if (user) {
+                // User is logged in
+                const firstName = user.name.split(' ')[0];
+                const initials = user.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                
+                console.log('User logged in:', firstName, initials);
+                
+                userMenuText.textContent = firstName;
+                userAvatar.textContent = initials;
+                userAvatar.style.display = 'flex';
+                
+                // Show admin links if user is admin
+                if (user.role === 'admin') {
+                    adminLink.style.display = 'inline';
+                    mobileAdminLink.style.display = 'block';
+                    adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // User is not logged in
+                console.log('No user logged in');
+                userMenuText.textContent = 'Login';
+                userAvatar.style.display = 'none';
+            }
+        }
+
+        // Load cart from localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('marketplace_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('marketplace_cart', JSON.stringify(cart));
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const itemsList = document.getElementById('cartItemsList');
+            const emptyMessage = document.getElementById('emptyCartMessage');
+            const cartActions = document.getElementById('cartActions');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const cartItemCount = document.getElementById('cartItemCount');
+            const tableHeader = document.getElementById('cartTableHeader');
+
+            if (cart.length === 0) {
+                itemsList.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                cartActions.style.display = 'none';
+                tableHeader.style.display = 'none';
+                checkoutBtn.disabled = true;
+                cartItemCount.textContent = '0';
+            } else {
+                emptyMessage.style.display = 'none';
+                cartActions.style.display = 'flex';
+                tableHeader.style.display = 'block';
+                checkoutBtn.disabled = false;
+                cartItemCount.textContent = cart.length;
+                
+                itemsList.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="flex items-center gap-4">
+                            <!-- Item Number -->
+                            <div class="flex-shrink-0 w-8 text-center text-gray-400 font-semibold">
+                                ${index + 1}
+                            </div>
+
+                            <!-- Product Image & Name -->
+                            <div class="flex items-center gap-3 flex-1 min-w-0">
+                                <img src="${item.image || 'resources/placeholder.png'}" alt="${item.name}" 
+                                     class="w-16 h-16 object-cover rounded-lg border border-gray-700 bg-gray-800 flex-shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-semibold text-base text-cyan-400 hover:underline cursor-pointer mb-1">
+                                        ${item.title || item.name}
+                                    </h4>
+                                    ${item.material || item.color ? `
+                                        <p class="text-sm text-gray-500">
+                                            ${item.material || ''}${item.color ? ' (' + item.color + ')' : ''}
+                                        </p>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="flex items-center justify-center w-40">
+                                <div class="flex items-center gap-2 border border-gray-700 rounded-lg overflow-hidden">
+                                    <button class="px-3 py-2 hover:bg-gray-800 text-cyan-400 transition font-bold" onclick="updateQuantity(${index}, -1)">
+                                        −
+                                    </button>
+                                    <div class="w-12 text-center text-white font-semibold">
+                                        ${item.quantity}
+                                    </div>
+                                    <button class="px-3 py-2 hover:bg-gray-800 text-cyan-400 transition font-bold" onclick="updateQuantity(${index}, 1)">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="w-32 text-right text-white font-semibold">
+                                Rs.${item.price.toFixed(2)}
+                            </div>
+
+                            <!-- Subtotal -->
+                            <div class="w-32 text-right text-cyan-400 font-bold text-lg">
+                                Rs.${(item.price * item.quantity).toFixed(2)}
+                            </div>
+
+                            <!-- Remove Button -->
+                            <button onclick="removeItem(${index})" 
+                                    class="text-red-500 hover:text-red-400 transition p-2"
+                                    title="Remove item">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateOrderSummary();
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = 0; // No discount for now
+            const total = subtotal - discount;
+
+            document.getElementById('totalWithoutTax').textContent = subtotal.toFixed(2);
+            document.getElementById('productTax').textContent = discount.toFixed(2);
+            document.getElementById('grandTotal').textContent = total.toFixed(2);
+        }
+
+        // Update quantity
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity < 1) {
+                cart[index].quantity = 1;
+            }
+            
+            saveCart();
+            updateCartDisplay();
+            updateNavCartBadge();
+        }
+
+        // Remove item
+        function removeItem(index) {
+            if (confirm('Are you sure you want to remove this item from your cart?')) {
+                cart.splice(index, 1);
+                saveCart();
+                updateCartDisplay();
+                updateNavCartBadge();
+            }
+        }
+
+        // Empty cart
+        function emptyCart() {
+            if (cart.length === 0) {
+                alert('Your cart is already empty!');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to empty your entire cart?')) {
+                cart = [];
+                saveCart();
+                updateCartDisplay();
+                updateNavCartBadge();
+            }
+        }
+
+        // Update navigation cart badge
+        function updateNavCartBadge() {
+            const badge = document.getElementById('navCartBadge');
+            const mobileBadge = document.getElementById('mobileNavCartCount');
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (badge) {
+                badge.textContent = itemCount;
+                badge.style.display = itemCount > 0 ? 'flex' : 'none';
+            }
+            
+            if (mobileBadge) {
+                mobileBadge.textContent = itemCount;
+            }
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!user) {
+                alert('Please login to proceed with checkout');
+                window.location.href = 'login.html?redirect=checkout-new.html';
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            // Save cart to localStorage and redirect to checkout
+            saveCart();
+            window.location.href = 'checkout-new.html';
+        }
+
+        // User menu toggle
+        function toggleUserMenu() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            // If not logged in, redirect to login page
+            if (!user) {
+                window.location.href = 'login.html?redirect=cart.html';
+                return;
+            }
+            
+            // If logged in, toggle dropdown
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.getElementById('userMenuContainer');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && !userMenu.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Handle logout
+        function handleLogout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            window.location.href = 'index.html';
+        }
+
+        // Download Quotation
+        async function downloadQuotation(event) {
+            // Check if user is logged in
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!user) {
+                alert('Please sign in to download quotation');
+                window.location.href = 'login.html?redirect=cart.html';
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Your cart is empty! Add items to get a quotation.');
+                return;
+            }
+
+            // Get button element
+            const button = event ? event.target : document.querySelector('button[onclick*="downloadQuotation"]');
+            
+            // Show loading message
+            const originalText = button.innerHTML;
+            button.innerHTML = '<svg class="w-5 h-5 animate-spin inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generating...';
+            button.disabled = true;
+
+            try {
+                // Generate quotation number (QT-YYYYMMDD-XXXX)
+                const now = new Date();
+                const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                const quotationNumber = `QT-${dateStr}-${randomNum}`;
+
+                // Calculate totals
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const total = subtotal;
+
+                // Create quotation object
+                const quotation = {
+                    quotationNumber: quotationNumber,
+                    userId: user.id,
+                    userEmail: user.email,
+                    userName: user.name,
+                    items: cart.map(item => ({
+                        name: item.name || item.title,
+                        description: item.description || '',
+                        material: item.material || '',
+                        color: item.color || '',
+                        quantity: item.quantity,
+                        price: item.price,
+                        subtotal: item.price * item.quantity,
+                        image: item.image || ''
+                    })),
+                    subtotal: subtotal,
+                    total: total,
+                    date: now.toISOString(),
+                    status: 'pending'
+                };
+
+                console.log('Quotation data prepared:', quotation);
+
+                // Save quotation to server (don't wait for it to complete)
+                fetch('http://localhost:3000/api/quotations', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(quotation)
+                }).then(function(response) {
+                    if (response.ok) {
+                        console.log('Quotation saved to server');
+                    } else {
+                        console.error('Failed to save quotation to server');
+                    }
+                }).catch(function(error) {
+                    console.error('Server error:', error);
+                });
+
+                // Try to generate PDF, fallback to text if it fails
+                try {
+                    console.log('Attempting to generate PDF...');
+                    generateQuotationPDF(quotation);
+                    console.log('PDF generation initiated');
+                    alert('Quotation ' + quotationNumber + ' has been generated and saved!\nDownloading PDF: ' + quotationNumber + '.pdf');
+                } catch (pdfError) {
+                    console.error('PDF generation failed:', pdfError);
+                    console.log('Falling back to text format...');
+                    // Fallback to text download
+                    generateQuotationText(quotation);
+                    console.log('Text file generated');
+                    alert('Quotation ' + quotationNumber + ' has been generated and saved!\nDownloading as text file: ' + quotationNumber + '.txt');
+                }
+
+                // Restore button
+                button.innerHTML = originalText;
+                button.disabled = false;
+
+            } catch (error) {
+                console.error('Error in downloadQuotation:', error);
+                
+                // Restore button
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                alert('Failed to generate quotation. Error: ' + error.message);
+            }
+        }
+
+        // Generate quotation as text file (fallback)
+        function generateQuotationText(quotation) {
+            console.log('generateQuotationText called with:', quotation);
+            
+            let text = '';
+            text += '===============================================================\n';
+            text += '                        FABNEST 3D\n';
+            text += '              3D Printing Services - Sri Lanka\n';
+            text += '===============================================================\n\n';
+            
+            text += 'QUOTATION NUMBER: ' + quotation.quotationNumber + '\n';
+            text += 'DATE: ' + new Date(quotation.date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            }) + '\n\n';
+            
+            text += '---------------------------------------------------------------\n';
+            text += 'CUSTOMER INFORMATION\n';
+            text += '---------------------------------------------------------------\n';
+            text += 'Name:  ' + quotation.userName + '\n';
+            text += 'Email: ' + quotation.userEmail + '\n\n';
+            
+            text += '---------------------------------------------------------------\n';
+            text += 'ITEMS\n';
+            text += '---------------------------------------------------------------\n\n';
+            
+            quotation.items.forEach(function(item, index) {
+                text += (index + 1) + '. ' + item.name + '\n';
+                if (item.material) text += '   Material: ' + item.material + '\n';
+                if (item.color) text += '   Color: ' + item.color + '\n';
+                text += '   Quantity: ' + item.quantity + '\n';
+                text += '   Unit Price: LKR ' + item.price.toLocaleString() + '\n';
+                text += '   Subtotal: LKR ' + item.subtotal.toLocaleString() + '\n\n';
+            });
+            
+            text += '---------------------------------------------------------------\n';
+            text += 'SUMMARY\n';
+            text += '---------------------------------------------------------------\n';
+            text += 'Subtotal:      LKR ' + quotation.subtotal.toLocaleString() + '\n';
+            text += '-----------------------------------------------\n';
+            text += 'TOTAL:         LKR ' + quotation.total.toLocaleString() + '\n\n';
+            
+            text += '===============================================================\n';
+            text += 'CONTACT INFORMATION\n';
+            text += '===============================================================\n';
+            text += 'Email: fabnest3d@gmail.com\n';
+            text += 'Phone: +94 74 296 6243\n';
+            text += 'Location: Colombo, Sri Lanka\n';
+            text += 'Islandwide Delivery Available\n\n';
+            
+            text += 'Thank you for choosing FABNEST 3D!\n';
+            text += 'This quotation is valid for 30 days from the date of issue.\n';
+            text += '===============================================================\n';
+            
+            console.log('Text content generated, creating download...');
+            
+            // Download as text file
+            try {
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = quotation.quotationNumber + '.txt';
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                console.log('Text file download triggered');
+            } catch (error) {
+                console.error('Error creating text download:', error);
+                throw error;
+            }
+        }
+
+        // Generate quotation PDF and download
+        function generateQuotationPDF(quotation) {
+            try {
+                // Check if jsPDF is loaded
+                if (typeof window.jspdf === 'undefined') {
+                    console.error('jsPDF library not loaded');
+                    throw new Error('PDF library not loaded. Please refresh the page.');
+                }
+                
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                let yPos = 20;
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const margin = 20;
+                
+                // Header - Company Name
+                doc.setFontSize(24);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(0, 174, 239); // Cyan color
+                doc.text('FABNEST 3D', pageWidth / 2, yPos, { align: 'center' });
+                
+                yPos += 8;
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(100, 100, 100);
+                doc.text('3D Printing Services - Sri Lanka', pageWidth / 2, yPos, { align: 'center' });
+                
+                // Line separator
+                yPos += 10;
+                doc.setDrawColor(0, 174, 239);
+                doc.setLineWidth(0.5);
+                doc.line(margin, yPos, pageWidth - margin, yPos);
+                
+                // Quotation Number and Date
+                yPos += 10;
+                doc.setFontSize(11);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(0, 0, 0);
+                doc.text('Quotation Number: ' + quotation.quotationNumber, margin, yPos);
+                
+                yPos += 6;
+                const dateStr = new Date(quotation.date).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                doc.setFont('helvetica', 'normal');
+                doc.text('Date: ' + dateStr, margin, yPos);
+                
+                // Customer Information
+                yPos += 12;
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(12);
+                doc.text('Customer Information', margin, yPos);
+                
+                yPos += 7;
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.text('Name: ' + quotation.userName, margin, yPos);
+                
+                yPos += 5;
+                doc.text('Email: ' + quotation.userEmail, margin, yPos);
+                
+                // Items Section
+                yPos += 12;
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(12);
+                doc.text('Items', margin, yPos);
+                
+                yPos += 7;
+                doc.setFontSize(9);
+                doc.setFont('helvetica', 'bold');
+                doc.text('#', margin, yPos);
+                doc.text('Product', margin + 10, yPos);
+                doc.text('Qty', margin + 100, yPos);
+                doc.text('Unit Price', margin + 120, yPos);
+                doc.text('Subtotal', margin + 155, yPos);
+                
+                yPos += 2;
+                doc.setDrawColor(200, 200, 200);
+                doc.line(margin, yPos, pageWidth - margin, yPos);
+                
+                // Item rows
+                yPos += 5;
+                doc.setFont('helvetica', 'normal');
+                quotation.items.forEach(function(item, index) {
+                    // Check if we need a new page
+                    if (yPos > 250) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    
+                    doc.text(String(index + 1), margin, yPos);
+                    
+                    // Product name with material
+                    let productText = item.name;
+                    if (item.material) productText += ' (' + item.material + ')';
+                    
+                    const splitText = doc.splitTextToSize(productText, 80);
+                    doc.text(splitText, margin + 10, yPos);
+                    
+                    doc.text(String(item.quantity), margin + 100, yPos);
+                    doc.text('LKR ' + item.price.toLocaleString(), margin + 120, yPos);
+                    doc.text('LKR ' + item.subtotal.toLocaleString(), margin + 155, yPos);
+                    
+                    yPos += splitText.length * 5 + 3;
+                });
+                
+                // Summary section
+                yPos += 5;
+                doc.setDrawColor(200, 200, 200);
+                doc.line(margin, yPos, pageWidth - margin, yPos);
+                
+                yPos += 8;
+                doc.setFont('helvetica', 'normal');
+                doc.text('Subtotal:', pageWidth - 80, yPos);
+                doc.text('LKR ' + quotation.subtotal.toLocaleString(), pageWidth - margin, yPos, { align: 'right' });
+                
+                yPos += 2;
+                doc.setDrawColor(0, 174, 239);
+                doc.setLineWidth(0.5);
+                doc.line(pageWidth - 80, yPos, pageWidth - margin, yPos);
+                
+                yPos += 6;
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.setTextColor(0, 174, 239);
+                doc.text('TOTAL:', pageWidth - 80, yPos);
+                doc.text('LKR ' + quotation.total.toLocaleString(), pageWidth - margin, yPos, { align: 'right' });
+                
+                // Footer
+                yPos += 15;
+                doc.setFontSize(9);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(100, 100, 100);
+                doc.text('Contact Information', margin, yPos);
+                
+                yPos += 5;
+                doc.setFontSize(8);
+                doc.text('Email: fabnest3d@gmail.com  |  Phone: +94 74 296 6243', margin, yPos);
+                
+                yPos += 4;
+                doc.text('Location: Colombo, Sri Lanka  |  Islandwide Delivery Available', margin, yPos);
+                
+                yPos += 8;
+                doc.setFontSize(8);
+                doc.setFont('helvetica', 'italic');
+                doc.text('This quotation is valid for 30 days from the date of issue.', margin, yPos);
+                
+                yPos += 4;
+                doc.text('Thank you for choosing FABNEST 3D!', margin, yPos);
+                
+                // Download the PDF
+                doc.save(quotation.quotationNumber + '.pdf');
+                
+                console.log('PDF generated successfully');
+            } catch (error) {
+                console.error('PDF generation error:', error);
+                throw error;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FABNEST 3D</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0C0E12;
+            --neon-cyan: #00FFFF;
+            --neon-magenta: #FF00FF;
+            --accent-blue: #00AEEF;
+            --highlight-purple: #9C27FF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .neon-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-section {
+            background: rgba(27, 30, 37, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-input {
+            background: rgba(12, 14, 18, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .radio-option {
+            background: rgba(12, 14, 18, 0.6);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+
+        .radio-option input:checked + label {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        .place-order-btn {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .summary-card {
+            background: rgba(27, 30, 37, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(27, 30, 37, 0.8);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+
+        .step.active .step-circle {
+            background: var(--neon-cyan);
+            color: var(--bg-primary);
+            border-color: var(--neon-cyan);
+        }
+
+        .step.completed .step-circle {
+            background: #00ff88;
+            color: var(--bg-primary);
+            border-color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Universal Navigation Component for FABNEST 3D -->
+<!-- Include this in all pages for consistent navigation -->
+
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Highlight active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+            document.querySelectorAll('[data-page]').forEach(link => {
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        }
+        
+        // User menu handler
+        window.handleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        // Toggle user dropdown menu
+        window.toggleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        };
+        
+        // Handle logout
+        window.handleLogout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.reload();
+            }
+        };
+        
+        // Open cart
+        window.openCart = function() {
+            if (typeof window.openCart === 'undefined' || window.location.pathname.includes('marketplace')) {
+                window.location.href = 'marketplace.html#cart';
+            }
+        };
+        
+        // Update user menu button and cart
+        function updateNavigation() {
+            const user = localStorage.getItem('user');
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+            
+            if (user) {
+                const userData = JSON.parse(user);
+                const displayName = userData.name.split(' ')[0];
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                
+                // Update desktop menu
+                if (userMenuText) userMenuText.textContent = displayName;
+                if (userAvatar) {
+                    userAvatar.textContent = initials;
+                    userAvatar.style.display = 'flex';
+                }
+                
+                // Update mobile menu
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = displayName;
+                
+                // Show admin links for admin users
+                if (userData.role === 'admin') {
+                    if (adminLink) adminLink.style.display = 'block';
+                    if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                    if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // Not logged in
+                if (userMenuText) userMenuText.textContent = 'Login';
+                if (userAvatar) userAvatar.style.display = 'none';
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = 'Login';
+                
+                // Hide admin links
+                if (adminLink) adminLink.style.display = 'none';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'none';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'none';
+            }
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const navCartBadge = document.getElementById('navCartBadge');
+            const mobileNavCartCount = document.getElementById('mobileNavCartCount');
+            
+            if (navCartBadge) {
+                if (cartCount > 0) {
+                    navCartBadge.textContent = cartCount;
+                    navCartBadge.style.display = 'flex';
+                } else {
+                    navCartBadge.style.display = 'none';
+                }
+            }
+            
+            if (mobileNavCartCount) {
+                mobileNavCartCount.textContent = cartCount;
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenuContainer = document.getElementById('userMenuContainer');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuContainer && !userMenuContainer.contains(e.target)) {
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu) mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setActivePage();
+            updateNavigation();
+            
+            // Update cart badge periodically
+            setInterval(updateCartBadge, 1000);
+        });
+    })();
+</script>
+
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8" style="margin-top: 80px;">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold mb-2">
+                <span class="neon-text">Checkout</span>
+            </h1>
+            <p class="text-gray-400">Complete your order securely</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="step-indicator mb-8">
+            <div class="step active" id="step1">
+                <div class="step-circle">1</div>
+                <span class="text-sm">Shipping</span>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-circle">2</div>
+                <span class="text-sm">Payment</span>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-circle">3</div>
+                <span class="text-sm">Confirm</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Checkout Form -->
+            <div class="lg:col-span-2">
+                <!-- Shipping Information -->
+                <div class="checkout-section" id="shippingSection">
+                    <h2 class="text-2xl font-bold mb-4 text-cyan-400">Shipping Information</h2>
+                    
+                    <form id="shippingForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="form-label">First Name *</label>
+                                <input type="text" id="firstName" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" id="lastName" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Street Address *</label>
+                            <input type="text" id="address" class="form-input" required>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div>
+                                <label class="form-label">City *</label>
+                                <input type="text" id="city" class="form-input" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Province *</label>
+                                <select id="province" class="form-input" required>
+                                    <option value="">Select Province</option>
+                                    <option value="Western">Western</option>
+                                    <option value="Central">Central</option>
+                                    <option value="Southern">Southern</option>
+                                    <option value="Northern">Northern</option>
+                                    <option value="Eastern">Eastern</option>
+                                    <option value="North Western">North Western</option>
+                                    <option value="North Central">North Central</option>
+                                    <option value="Uva">Uva</option>
+                                    <option value="Sabaragamuwa">Sabaragamuwa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Postal Code *</label>
+                                <input type="text" id="postalCode" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Delivery Notes (Optional)</label>
+                            <textarea id="deliveryNotes" class="form-input" rows="3" placeholder="Any special instructions for delivery..."></textarea>
+                        </div>
+
+                        <button type="button" onclick="proceedToPayment()" class="bg-cyan-500 hover:bg-cyan-600 text-black font-bold px-6 py-3 rounded-lg transition w-full md:w-auto">
+                            Continue to Payment →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-section hidden" id="paymentSection">
+                    <h2 class="text-2xl font-bold mb-4 text-cyan-400">Payment Method</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Bank Transfer -->
+                        <div class="radio-option">
+                            <input type="radio" id="bankTransfer" name="paymentMethod" value="bank" class="mr-3" checked>
+                            <label for="bankTransfer" class="cursor-pointer">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Bank Transfer</h3>
+                                        <p class="text-sm text-gray-400">Transfer payment directly to our bank account</p>
+                                    </div>
+                                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                    </svg>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Cash on Delivery -->
+                        <div class="radio-option">
+                            <input type="radio" id="cod" name="paymentMethod" value="cod" class="mr-3">
+                            <label for="cod" class="cursor-pointer">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Cash on Delivery</h3>
+                                        <p class="text-sm text-gray-400">Pay when you receive your order</p>
+                                    </div>
+                                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    </svg>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Online Payment -->
+                        <div class="radio-option">
+                            <input type="radio" id="online" name="paymentMethod" value="online" class="mr-3">
+                            <label for="online" class="cursor-pointer">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="font-bold text-lg">Online Payment</h3>
+                                        <p class="text-sm text-gray-400">Pay securely using credit/debit card</p>
+                                    </div>
+                                    <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                    </svg>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-4">
+                        <button onclick="backToShipping()" class="border-2 border-cyan-500 text-cyan-500 font-bold px-6 py-3 rounded-lg hover:bg-cyan-500 hover:text-black transition">
+                            ← Back to Shipping
+                        </button>
+                        <button onclick="proceedToReview()" class="bg-cyan-500 hover:bg-cyan-600 text-black font-bold px-6 py-3 rounded-lg transition flex-1">
+                            Review Order →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Review -->
+                <div class="checkout-section hidden" id="reviewSection">
+                    <h2 class="text-2xl font-bold mb-4 text-cyan-400">Review Your Order</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Shipping Details -->
+                        <div class="bg-gray-900 rounded-lg p-4">
+                            <h3 class="font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                Shipping Address
+                            </h3>
+                            <div id="reviewShippingAddress" class="text-gray-400 text-sm"></div>
+                            <button onclick="backToShipping()" class="text-cyan-400 text-sm mt-2 hover:underline">Edit</button>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="bg-gray-900 rounded-lg p-4">
+                            <h3 class="font-bold mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                </svg>
+                                Payment Method
+                            </h3>
+                            <div id="reviewPaymentMethod" class="text-gray-400 text-sm"></div>
+                            <button onclick="backToPayment()" class="text-cyan-400 text-sm mt-2 hover:underline">Edit</button>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="bg-gray-900 rounded-lg p-4">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="termsCheckbox" class="mt-1">
+                                <span class="text-sm text-gray-400">
+                                    I agree to the <a href="terms-conditions.html" class="text-cyan-400 hover:underline" target="_blank">Terms & Conditions</a> 
+                                    and <a href="privacy-policy.html" class="text-cyan-400 hover:underline" target="_blank">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-4">
+                        <button onclick="backToPayment()" class="border-2 border-cyan-500 text-cyan-500 font-bold px-6 py-3 rounded-lg hover:bg-cyan-500 hover:text-black transition">
+                            ← Back to Payment
+                        </button>
+                        <button onclick="placeOrder()" class="place-order-btn flex-1" id="placeOrderBtn" disabled>
+                            🔒 Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="summary-card">
+                    <h3 class="text-xl font-bold mb-4 text-cyan-400">Order Summary</h3>
+                    
+                    <div id="orderItemsList" class="mb-4">
+                        <!-- Order items will be inserted here -->
+                    </div>
+
+                    <hr class="border-gray-700 my-4">
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-gray-400">
+                            <span>Subtotal</span>
+                            <span>Rs. <span id="checkoutSubtotal">0.00</span></span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Shipping</span>
+                            <span id="checkoutShipping">Rs. 500.00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-400">
+                            <span>Tax (5%)</span>
+                            <span>Rs. <span id="checkoutTax">0.00</span></span>
+                        </div>
+                        <hr class="border-gray-700">
+                        <div class="flex justify-between text-lg font-bold">
+                            <span class="text-cyan-400">Total</span>
+                            <span class="text-cyan-400">Rs. <span id="checkoutTotal">0.00</span></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-xs text-gray-500">
+                        <p class="flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Secure SSL Encryption
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Free Returns Within 7 Days
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4">
+        <div class="bg-gray-900 rounded-2xl p-8 max-w-md w-full border-2 border-cyan-400 relative">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold mb-2 text-cyan-400">Order Placed Successfully!</h2>
+                <p class="text-gray-400 mb-2">Order #<span id="orderNumber"></span></p>
+                <p class="text-gray-500 mb-6">We'll send you a confirmation email shortly.</p>
+                
+                <div class="space-y-3">
+                    <button onclick="goToDashboard()" class="w-full bg-cyan-500 hover:bg-cyan-600 text-black font-bold px-6 py-3 rounded-lg transition">
+                        View Order in Dashboard
+                    </button>
+                    <button onclick="continueShopping()" class="w-full border-2 border-cyan-500 text-cyan-500 font-bold px-6 py-3 rounded-lg hover:bg-cyan-500 hover:text-black transition">
+                        Continue Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- ========================================
+     FABNEST 3D - Standard Footer
+     Include this in all pages
+     ======================================== -->
+<footer class="bg-black border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center mb-4">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-10 w-auto">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    FABNEST 3D is one of Sri Lanka's most trusted providers, specializing in rapid prototyping, small batch production, and custom parts with advanced technology and premium materials.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-all">
+                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.46 6c-.85.38-1.78.64-2.75.76 1-.6 1.76-1.55 2.12-2.68-.93.55-1.96.95-3.06 1.17-.88-.94-2.13-1.53-3.51-1.53-2.66 0-4.82 2.16-4.82 4.82 0 .38.04.75.13 1.1-4-.2-7.55-2.12-9.93-5.04-.42.72-.66 1.55-.66 2.44 0 1.67.85 3.15 2.14 4.01-.79-.02-1.53-.24-2.18-.6v.06c0 2.34 1.66 4.29 3.87 4.73-.4.11-.83.17-1.27.17-.31 0-.62-.03-.92-.08.62 1.94 2.42 3.36 4.55 3.4-1.67 1.31-3.77 2.09-6.05 2.09-.39 0-.78-.02-1.17-.07 2.18 1.4 4.77 2.21 7.55 2.21 9.06 0 14.01-7.5 14.01-14.01 0-.21 0-.42-.02-.63.96-.69 1.8-1.56 2.46-2.55z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">SERVICES</h3>
+                <ul class="space-y-3">
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Printing</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">3D Modeling</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Custom Figurines</a></li>
+                    <li><a href="services.html" class="text-gray-400 hover:text-white text-sm transition">Prototyping</a></li>
+                    <li><a href="models.html" class="text-gray-400 hover:text-white text-sm transition">3D Model Library</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-6">CONTACT</h3>
+                <ul class="space-y-4">
+                    <li>
+                        <a href="mailto:fabnest3d@gmail.com" class="text-gray-400 hover:text-white text-sm transition block">
+                            fabnest3d@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tel:+94742966243" class="text-gray-400 hover:text-white text-sm transition block">
+                            +94 74 296 6243
+                        </a>
+                    </li>
+                    <li class="text-gray-400 text-sm leading-relaxed">
+                        Colombo, Sri Lanka<br>
+                        Islandwide Delivery
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2025 FABNEST 3D. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="refund-policy.html" class="text-gray-500 hover:text-white text-sm transition">Refund Policy</a>
+                <a href="privacy-policy.html" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                <a href="terms-conditions.html" class="text-gray-500 hover:text-white text-sm transition">Terms & Conditions</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<div class="fixed bottom-6 right-6 z-50">
+    <a href="https://wa.me/94742966243" target="_blank" class="flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg hover:shadow-xl transition-all">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.3 5.077 4.592.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+</div>
+
+
+<script src="auth.js"></script>
+    <script>
+        let cart = [];
+        let shippingData = {};
+        let currentStep = 1;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLogin();
+            loadCart();
+            updateOrderSummary();
+            prefillUserData();
+            
+            // Enable place order button when terms are accepted
+            const termsCheckbox = document.getElementById('termsCheckbox');
+            termsCheckbox.addEventListener('change', function() {
+                document.getElementById('placeOrderBtn').disabled = !this.checked;
+            });
+        });
+
+        // Check if user is logged in
+        function checkLogin() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                alert('Please login to continue with checkout');
+                window.location.href = 'login.html?redirect=checkout.html';
+            }
+        }
+
+        // Load cart from localStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('marketplace_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                window.location.href = 'marketplace.html';
+            }
+        }
+
+        // Prefill user data
+        function prefillUserData() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user) {
+                document.getElementById('firstName').value = user.name ? user.name.split(' ')[0] : '';
+                document.getElementById('lastName').value = user.name ? user.name.split(' ').slice(1).join(' ') : '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('phone').value = user.phone || '';
+            }
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const itemsList = document.getElementById('orderItemsList');
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 500; // Fixed shipping cost
+            const tax = subtotal * 0.05;
+            const total = subtotal + shipping + tax;
+
+            // Display order items
+            itemsList.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <img src="${item.image || 'resources/placeholder.png'}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-sm">${item.name}</h4>
+                        <p class="text-xs text-gray-500">Qty: ${item.quantity}</p>
+                        <p class="text-sm text-cyan-400 font-bold">Rs. ${(item.price * item.quantity).toFixed(2)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update totals
+            document.getElementById('checkoutSubtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('checkoutTax').textContent = tax.toFixed(2);
+            document.getElementById('checkoutTotal').textContent = total.toFixed(2);
+            
+            // Update cart badge
+            const badge = document.getElementById('navCartBadge');
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = itemCount;
+            badge.style.display = itemCount > 0 ? 'flex' : 'none';
+        }
+
+        // Proceed to payment
+        function proceedToPayment() {
+            // Validate shipping form
+            const form = document.getElementById('shippingForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Save shipping data
+            shippingData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                province: document.getElementById('province').value,
+                postalCode: document.getElementById('postalCode').value,
+                deliveryNotes: document.getElementById('deliveryNotes').value
+            };
+
+            // Show payment section
+            document.getElementById('shippingSection').classList.add('hidden');
+            document.getElementById('paymentSection').classList.remove('hidden');
+            
+            // Update step indicator
+            updateStepIndicator(2);
+        }
+
+        // Proceed to review
+        function proceedToReview() {
+            // Get selected payment method
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            // Update review section
+            const addressText = `
+                ${shippingData.firstName} ${shippingData.lastName}<br>
+                ${shippingData.address}<br>
+                ${shippingData.city}, ${shippingData.province} ${shippingData.postalCode}<br>
+                ${shippingData.phone}<br>
+                ${shippingData.email}
+            `;
+            document.getElementById('reviewShippingAddress').innerHTML = addressText;
+            
+            const paymentMethods = {
+                'bank': 'Bank Transfer',
+                'cod': 'Cash on Delivery',
+                'online': 'Online Payment (Credit/Debit Card)'
+            };
+            document.getElementById('reviewPaymentMethod').textContent = paymentMethods[paymentMethod];
+
+            // Show review section
+            document.getElementById('paymentSection').classList.add('hidden');
+            document.getElementById('reviewSection').classList.remove('hidden');
+            
+            // Update step indicator
+            updateStepIndicator(3);
+        }
+
+        // Back to shipping
+        function backToShipping() {
+            document.getElementById('paymentSection').classList.add('hidden');
+            document.getElementById('reviewSection').classList.add('hidden');
+            document.getElementById('shippingSection').classList.remove('hidden');
+            updateStepIndicator(1);
+        }
+
+        // Back to payment
+        function backToPayment() {
+            document.getElementById('reviewSection').classList.add('hidden');
+            document.getElementById('paymentSection').classList.remove('hidden');
+            updateStepIndicator(2);
+        }
+
+        // Update step indicator
+        function updateStepIndicator(step) {
+            currentStep = step;
+            
+            for (let i = 1; i <= 3; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                stepElement.classList.remove('active', 'completed');
+                
+                if (i < step) {
+                    stepElement.classList.add('completed');
+                } else if (i === step) {
+                    stepElement.classList.add('active');
+                }
+            }
+        }
+
+        // Place order
+        function placeOrder() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 500;
+            const tax = subtotal * 0.05;
+            const total = subtotal + shipping + tax;
+
+            // Generate order number
+            const orderNumber = 'FN' + Date.now();
+
+            // Create order object
+            const order = {
+                orderNumber: orderNumber,
+                userId: user.email,
+                items: cart,
+                shippingData: shippingData,
+                paymentMethod: paymentMethod,
+                subtotal: subtotal,
+                shipping: shipping,
+                tax: tax,
+                total: total,
+                status: 'pending',
+                date: new Date().toISOString(),
+                estimatedDelivery: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+            };
+
+            // Save order to localStorage
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Clear cart
+            localStorage.removeItem('marketplace_cart');
+            cart = [];
+
+            // Show success modal
+            document.getElementById('orderNumber').textContent = orderNumber;
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        // Go to dashboard
+        function goToDashboard() {
+            window.location.href = 'dashboard.html';
+        }
+
+        // Continue shopping
+        function continueShopping() {
+            window.location.href = 'marketplace.html';
+        }
+
+        // User menu toggle
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Handle logout
+        function handleLogout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.getElementById('userMenuContainer');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && !userMenu.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

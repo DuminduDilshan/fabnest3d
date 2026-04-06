@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - FABNEST 3D</title>
+    <meta name="description" content="Terms and conditions for FABNEST 3D Printing services">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0C0E12;
+            --neon-cyan: #00FFFF;
+            --neon-magenta: #FF00FF;
+            --accent-blue: #00AEEF;
+            --highlight-purple: #9C27FF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --grid-lines: #1B1E25;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .neon-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .policy-card {
+            background: linear-gradient(135deg, rgba(0, 174, 239, 0.1), rgba(156, 39, 255, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Universal Navigation Component for FABNEST 3D -->
+<!-- Include this in all pages for consistent navigation -->
+
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Highlight active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+            document.querySelectorAll('[data-page]').forEach(link => {
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        }
+        
+        // User menu handler
+        window.handleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        // Toggle user dropdown menu
+        window.toggleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        };
+        
+        // Handle logout
+        window.handleLogout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.reload();
+            }
+        };
+        
+        // Open cart
+        window.openCart = function() {
+            if (typeof window.openCart === 'undefined' || window.location.pathname.includes('marketplace')) {
+                window.location.href = 'marketplace.html#cart';
+            }
+        };
+        
+        // Update user menu button and cart
+        function updateNavigation() {
+            const user = localStorage.getItem('user');
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+            
+            if (user) {
+                const userData = JSON.parse(user);
+                const displayName = userData.name.split(' ')[0];
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                
+                // Update desktop menu
+                if (userMenuText) userMenuText.textContent = displayName;
+                if (userAvatar) {
+                    userAvatar.textContent = initials;
+                    userAvatar.style.display = 'flex';
+                }
+                
+                // Update mobile menu
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = displayName;
+                
+                // Show admin links for admin users
+                if (userData.role === 'admin') {
+                    if (adminLink) adminLink.style.display = 'block';
+                    if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                    if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // Not logged in
+                if (userMenuText) userMenuText.textContent = 'Login';
+                if (userAvatar) userAvatar.style.display = 'none';
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = 'Login';
+                
+                // Hide admin links
+                if (adminLink) adminLink.style.display = 'none';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'none';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'none';
+            }
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const navCartBadge = document.getElementById('navCartBadge');
+            const mobileNavCartCount = document.getElementById('mobileNavCartCount');
+            
+            if (navCartBadge) {
+                if (cartCount > 0) {
+                    navCartBadge.textContent = cartCount;
+                    navCartBadge.style.display = 'flex';
+                } else {
+                    navCartBadge.style.display = 'none';
+                }
+            }
+            
+            if (mobileNavCartCount) {
+                mobileNavCartCount.textContent = cartCount;
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenuContainer = document.getElementById('userMenuContainer');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuContainer && !userMenuContainer.contains(e.target)) {
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu) mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setActivePage();
+            updateNavigation();
+            
+            // Update cart badge periodically
+            setInterval(updateCartBadge, 1000);
+        });
+    })();
+</script>
+
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold neon-text mb-4">Terms & Conditions</h1>
+                <p class="text-gray-400 text-lg">Terms governing your use of FABNEST 3D Printing services</p>
+            </div>
+
+            <!-- Content -->
+            <div class="policy-card p-8 md:p-12 space-y-8">
+                <div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        These terms govern your use of FABNEST 3D Printing's website and services. By placing an order or using our site, you agree to the following terms:
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">1. Eligibility</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>You must be 18 years or older to make a purchase.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>You agree to provide accurate and complete contact and payment details.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">2. Product Information</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>We strive for accurate product details and images.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>As each item is individually 3D printed, minor variations in texture or color may occur.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">3. Orders & Payments</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Submitting an order is an offer to purchase our services/products.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>FABNEST reserves the right to accept or reject any order.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Payments must be completed via the secure payment methods available on our website.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">4. Delivery</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Delivery timelines may vary depending on order complexity and location.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Tracking details will be provided when the product is dispatched.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>We offer islandwide delivery across Sri Lanka.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">5. Cancellations & Refunds</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Orders for custom 3D-printed items cannot be canceled once printing or modeling has started.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Refer to our <a href="refund-policy.html" class="text-cyan-400 hover:underline">Refund Policy</a> for eligibility and process details.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">6. Intellectual Property</h2>
+                    <div class="bg-purple-900/20 border border-purple-500/30 rounded-lg p-4">
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-400 mt-1">©</span>
+                                <span>All content, images, models, and designs on fabnest3d.com are the intellectual property of FABNEST 3D Printing.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-400 mt-1">©</span>
+                                <span>You may not reuse, modify, or reproduce any content without prior permission.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">7. Limitations of Liability</h2>
+                    <p class="text-gray-300">
+                        FABNEST is not liable for indirect, incidental, or consequential damages resulting from the use of our products or services.
+                    </p>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">8. Modifications</h2>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>We reserve the right to update our terms, prices, or policies at any time.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-cyan-400 mt-1">•</span>
+                            <span>Changes will be effective once published on our website.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-bold text-cyan-400 mb-4">9. Legal Jurisdiction</h2>
+                    <p class="text-gray-300">
+                        These terms are governed by the laws of Sri Lanka.
+                    </p>
+                </div>
+
+                <div class="border-t border-gray-700 pt-6 mt-8">
+                    <h2 class="text-xl font-bold text-white mb-4">Contact Us</h2>
+                    <div class="space-y-2 text-gray-300">
+                        <p class="flex items-center gap-3">
+                            <span class="text-cyan-400">📧</span>
+                            <a href="mailto:fabnest3d@gmail.com" class="hover:text-cyan-400 transition">fabnest3d@gmail.com</a>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="text-cyan-400">📞</span>
+                            <a href="tel:+94742966243" class="hover:text-cyan-400 transition">+94 74 296 6243</a>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="text-cyan-400">🌐</span>
+                            <a href="index.html" class="hover:text-cyan-400 transition">www.fabnest3d.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Policies -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-center">
+                <a href="refund-policy.html" class="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 rounded-lg transition">
+                    Refund Policy
+                </a>
+                <a href="privacy-policy.html" class="px-6 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 rounded-lg transition">
+                    Privacy Policy
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your 3D Model - FABNEST 3D</title>
+    <meta name="description" content="Share your 3D printing projects with the FABNEST 3D community">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0C0E12;
+            --neon-cyan: #00FFFF;
+            --neon-magenta: #FF00FF;
+            --accent-blue: #00AEEF;
+            --highlight-purple: #9C27FF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --grid-lines: #1B1E25;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, var(--grid-lines) 1px, transparent 1px),
+                linear-gradient(-45deg, var(--grid-lines) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .neon-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--bg-primary), var(--bg-primary)) padding-box,
+                        linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta)) border-box;
+        }
+        
+        .form-card {
+            background: linear-gradient(135deg, rgba(0, 174, 239, 0.1), rgba(156, 39, 255, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Fix dropdown styling */
+        select.form-input {
+            background: rgba(30, 30, 30, 0.95);
+            color: white;
+            cursor: pointer;
+        }
+        
+        select.form-input option {
+            background: #1a1a1a;
+            color: white;
+            padding: 10px;
+        }
+        
+        /* Drag and Drop Styling */
+        .drag-drop-area {
+            border: 2px dashed rgba(0, 255, 255, 0.3);
+            background: rgba(0, 174, 239, 0.05);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .drag-drop-area:hover {
+            border-color: rgba(0, 255, 255, 0.5);
+            background: rgba(0, 174, 239, 0.1);
+        }
+        
+        .drag-drop-area.drag-over {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 174, 239, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .drag-drop-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .file-list {
+            margin-top: 1rem;
+        }
+        
+        .file-list-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .file-list-item .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .file-list-item .file-icon {
+            font-size: 1.5rem;
+        }
+        
+        .file-list-item .file-details {
+            flex: 1;
+        }
+        
+        .file-list-item .file-name {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .file-list-item .file-size {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, var(--accent-blue), var(--highlight-purple));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 174, 239, 0.4);
+        }
+        
+        .cta-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-item button {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Universal Navigation Component for FABNEST 3D -->
+<!-- Include this in all pages for consistent navigation -->
+
+<nav class="fixed top-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center">
+                <a href="index.html">
+                    <img src="logotrans.png" alt="FABNEST 3D" class="h-12 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="index.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="index">Home</a>
+                <a href="services.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="services">Services</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="gallery">Gallery</a>
+                <a href="marketplace.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="marketplace">Marketplace</a>
+                <a href="models.html" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="models">3D Models</a>
+                <a href="admin.html" id="adminLink" class="nav-link text-white hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-page="admin" style="display: none;">Admin</a>
+                
+                                <!-- Cart Icon -->
+                <a href="cart.html" id="cartIcon" class="relative text-white hover:text-cyan-400 transition p-2" title="Shopping Cart">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="navCartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold" style="display: none;">0</span>
+                </a>
+                
+                <!-- User Profile -->
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuBtn" onclick="toggleUserMenu()" class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                        <div id="userAvatar" class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 flex items-center justify-center text-white font-bold text-sm" style="display: none;">
+                            U
+                        </div>
+                        <span id="userMenuText">Login</span>
+                    </button>
+                    
+                    <!-- User Dropdown Menu -->
+                    <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-gray-900 border border-gray-700 rounded-lg shadow-lg py-2 z-50">
+                        <a href="dashboard.html" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400">Dashboard</a>
+                        <a href="admin.html" id="adminDropdownLink" class="block px-4 py-2 text-sm text-white hover:bg-gray-800 hover:text-cyan-400" style="display: none;">Admin Panel</a>
+                        <hr class="border-gray-700 my-2">
+                        <button onclick="handleLogout()" class="block w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-gray-800">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white hover:text-cyan-400 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90">
+            <a href="index.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="index">Home</a>
+            <a href="services.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="services">Services</a>
+            <a href="gallery.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="gallery">Gallery</a>
+            <a href="marketplace.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="marketplace">Marketplace</a>
+            <a href="models.html" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="models">3D Models</a>
+            <a href="admin.html" id="mobileAdminLink" class="block px-3 py-2 text-white hover:text-cyan-400" data-page="admin" style="display: none;">Admin</a>
+            <a href="cart.html" class="block px-3 py-2 text-white hover:text-cyan-400">
+                🛒 Cart (<span id="mobileNavCartCount">0</span>)
+            </a>
+            <button id="mobileUserMenuBtn" onclick="handleUserMenu()" class="block w-full text-left px-3 py-2 text-white hover:text-cyan-400">
+                Login
+            </button>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Universal Navigation Script
+    (function() {
+        // Highlight active page
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+            document.querySelectorAll('[data-page]').forEach(link => {
+                if (link.getAttribute('data-page') === currentPage) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        }
+        
+        // User menu handler
+        window.handleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        // Toggle user dropdown menu
+        window.toggleUserMenu = function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        };
+        
+        // Handle logout
+        window.handleLogout = function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.reload();
+            }
+        };
+        
+        // Open cart
+        window.openCart = function() {
+            if (typeof window.openCart === 'undefined' || window.location.pathname.includes('marketplace')) {
+                window.location.href = 'marketplace.html#cart';
+            }
+        };
+        
+        // Update user menu button and cart
+        function updateNavigation() {
+            const user = localStorage.getItem('user');
+            const userMenuText = document.getElementById('userMenuText');
+            const userAvatar = document.getElementById('userAvatar');
+            const mobileUserMenuBtn = document.getElementById('mobileUserMenuBtn');
+            const adminLink = document.getElementById('adminLink');
+            const mobileAdminLink = document.getElementById('mobileAdminLink');
+            const adminDropdownLink = document.getElementById('adminDropdownLink');
+            
+            if (user) {
+                const userData = JSON.parse(user);
+                const displayName = userData.name.split(' ')[0];
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                
+                // Update desktop menu
+                if (userMenuText) userMenuText.textContent = displayName;
+                if (userAvatar) {
+                    userAvatar.textContent = initials;
+                    userAvatar.style.display = 'flex';
+                }
+                
+                // Update mobile menu
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = displayName;
+                
+                // Show admin links for admin users
+                if (userData.role === 'admin') {
+                    if (adminLink) adminLink.style.display = 'block';
+                    if (mobileAdminLink) mobileAdminLink.style.display = 'block';
+                    if (adminDropdownLink) adminDropdownLink.style.display = 'block';
+                }
+            } else {
+                // Not logged in
+                if (userMenuText) userMenuText.textContent = 'Login';
+                if (userAvatar) userAvatar.style.display = 'none';
+                if (mobileUserMenuBtn) mobileUserMenuBtn.textContent = 'Login';
+                
+                // Hide admin links
+                if (adminLink) adminLink.style.display = 'none';
+                if (mobileAdminLink) mobileAdminLink.style.display = 'none';
+                if (adminDropdownLink) adminDropdownLink.style.display = 'none';
+            }
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+        
+        // Update cart badge
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('marketplace_cart') || '[]');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const navCartBadge = document.getElementById('navCartBadge');
+            const mobileNavCartCount = document.getElementById('mobileNavCartCount');
+            
+            if (navCartBadge) {
+                if (cartCount > 0) {
+                    navCartBadge.textContent = cartCount;
+                    navCartBadge.style.display = 'flex';
+                } else {
+                    navCartBadge.style.display = 'none';
+                }
+            }
+            
+            if (mobileNavCartCount) {
+                mobileNavCartCount.textContent = cartCount;
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenuContainer = document.getElementById('userMenuContainer');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenuContainer && !userMenuContainer.contains(e.target)) {
+                if (userDropdown) userDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                if (mobileMenu) mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setActivePage();
+            updateNavigation();
+            
+            // Update cart badge periodically
+            setInterval(updateCartBadge, 1000);
+        });
+    })();
+</script>
+
+
+    <!-- Main Content -->
+    <main class="py-20 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    Share Your <span class="neon-text">3D Creation</span>
+                </h1>
+                <p class="text-gray-400 text-lg">
+                    Submit your 3D printing project to be featured in our community gallery
+                </p>
+            </div>
+            
+            <div class="form-card">
+                <form id="submission-form" onsubmit="handleSubmit(event)">
+                    <!-- Project Name -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Project Name *</label>
+                        <input type="text" id="project-name" class="form-input" placeholder="Enter your project name" required>
+                    </div>
+                    
+                    <!-- Model Origin -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Model Origin *</label>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 p-3 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition">
+                                <input type="radio" name="model-origin" value="original" class="mt-1" checked>
+                                <div>
+                                    <div class="font-semibold text-white">3D original model</div>
+                                    <div class="text-sm text-gray-400">This model is my original creation.</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition">
+                                <input type="radio" name="model-origin" value="remix" class="mt-1">
+                                <div>
+                                    <div class="font-semibold text-white">3D remix model</div>
+                                    <div class="text-sm text-gray-400">I made significant modifications based on another model.</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition">
+                                <input type="radio" name="model-origin" value="laser-cut" class="mt-1">
+                                <div>
+                                    <div class="font-semibold text-white">Laser & cut original model</div>
+                                    <div class="text-sm text-gray-400">This model is my original creation.</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-700 transition">
+                                <input type="radio" name="model-origin" value="import" class="mt-1">
+                                <div>
+                                    <div class="font-semibold text-white">Import from a third-party website</div>
+                                    <div class="text-sm text-gray-400">Supported: Printables, Thangs and Thingiverse</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Category *</label>
+                        <select id="category" class="form-input" required>
+                            <option value="">Select a category...</option>
+                            <option value="Toys & Games">Toys & Games</option>
+                            <option value="Art & Decor">Art & Decor</option>
+                            <option value="Tools & Parts">Tools & Parts</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Household">Household</option>
+                            <option value="Gadgets">Gadgets</option>
+                            <option value="Models & Miniatures">Models & Miniatures</option>
+                            <option value="Hobby">Hobby</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Tags -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Tags (Optional)</label>
+                        <input type="text" id="tags" class="form-input" placeholder="Press Enter to add tags (e.g., dragon, fantasy, miniature)">
+                        <p class="text-xs text-gray-500 mt-1">Add tags to help others find your model (max 10 tags)</p>
+                        <div id="tags-container" class="flex flex-wrap gap-2 mt-2"></div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Description *</label>
+                        <textarea id="description" class="form-input" rows="6" placeholder="Tell others about your model... Include print settings, assembly instructions, or any helpful information." required></textarea>
+                    </div>
+                    
+                    <!-- License -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">License *</label>
+                        <div class="space-y-3 mb-3">
+                            <div class="text-sm text-gray-400">Allow adaptations of your work to be shared?</div>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-adaptations" value="yes">
+                                    <span class="text-white">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-adaptations" value="no" checked>
+                                    <span class="text-white">No</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-adaptations" value="share-alike">
+                                    <span class="text-white">Yes, as long as others share in the same way</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-3">
+                            <div class="text-sm text-gray-400">Allow commercial uses of your work?</div>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-commercial" value="yes">
+                                    <span class="text-white">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-commercial" value="no" checked>
+                                    <span class="text-white">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="text-sm text-gray-400">Allow sharing or redistributing of your work or its derivatives?</div>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-redistribute" value="yes">
+                                    <span class="text-white">Yes</span>
+                                </label>
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="license-redistribute" value="no" checked>
+                                    <span class="text-white">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mt-3 p-3 bg-blue-900/20 border border-blue-600/30 rounded-lg">
+                            <p class="text-sm text-blue-400">License: <span id="license-type">Standard Digital File License (No derivatives)</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D Model Files Upload -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">3D Model Files * (STL, OBJ, 3MF, etc.)</label>
+                        
+                        <!-- Drag and Drop Area -->
+                        <div id="model-drop-area" class="drag-drop-area">
+                            <div class="drag-drop-icon">📁</div>
+                            <p class="text-white font-semibold mb-2">Drag & Drop your 3D model files here</p>
+                            <p class="text-gray-400 text-sm mb-3">or</p>
+                            <label for="model-files" class="cta-button inline-block cursor-pointer">
+                                Browse Files
+                            </label>
+                            <input type="file" id="model-files" class="hidden" accept=".stl,.obj,.3mf,.gcode,.ply,.amf,.3ds,.blend,.dwg,.dxf,.f3d,.f3z,.factory,.fcstd,.iges,.ipt,.py,.rsdoc,.scad,.shape,.shapr,.skp,.sldasm,.sldprt,.slvs,.step,.stl,.stp,.studio3,.zip,.stpz" multiple required>
+                            <p class="text-xs text-gray-500 mt-3">Max 50MB per file. Supported formats: STL, OBJ, 3MF, GCODE, PLY, AMF, and more</p>
+                        </div>
+                        
+                        <div id="model-files-list" class="file-list hidden"></div>
+                    </div>
+                    
+                    <!-- Documentation Upload -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Documentation (Optional)</label>
+                        <p class="text-xs text-gray-500 mb-2">Upload assembly instructions, parts list, user guide, or other helpful documents</p>
+                        
+                        <!-- Drag and Drop Area -->
+                        <div id="docs-drop-area" class="drag-drop-area">
+                            <div class="drag-drop-icon">📄</div>
+                            <p class="text-white font-semibold mb-2">Drag & Drop documentation files here</p>
+                            <p class="text-gray-400 text-sm mb-3">or</p>
+                            <label for="docs-files" class="cta-button inline-block cursor-pointer">
+                                Browse Files
+                            </label>
+                            <input type="file" id="docs-files" class="hidden" accept=".pdf,.doc,.docx,.txt,.md,.rtf" multiple>
+                            <p class="text-xs text-gray-500 mt-3">Max 10MB per file. Supported formats: PDF, DOC, DOCX, TXT, MD, RTF</p>
+                        </div>
+                        
+                        <div id="docs-files-list" class="file-list hidden"></div>
+                    </div>
+                    
+                    <!-- Images Upload -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2 text-gray-300">Project Images * (Max 5 images, 5MB each)</label>
+                        
+                        <!-- Drag and Drop Area -->
+                        <div id="image-drop-area" class="drag-drop-area">
+                            <div class="drag-drop-icon">🖼️</div>
+                            <p class="text-white font-semibold mb-2">Drag & Drop your images here</p>
+                            <p class="text-gray-400 text-sm mb-3">or</p>
+                            <label for="images" class="cta-button inline-block cursor-pointer">
+                                Browse Images
+                            </label>
+                            <input type="file" id="images" class="hidden" accept="image/*" multiple required>
+                            <p class="text-xs text-gray-500 mt-3">Upload clear images of your 3D printed project</p>
+                        </div>
+                        
+                        <div id="image-previews" class="preview-grid hidden"></div>
+                    </div>
+                    
+                    <!-- Terms -->
+                    <div class="mb-6">
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" id="terms" class="mt-1" required>
+                            <span class="text-sm text-gray-400">
+                                I understand that my submission will be reviewed by the admin team before being published to the gallery. 
+                                I confirm that this is my original work or I have permission to share it.
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="cta-button w-full" id="submit-btn">
+                        Submit for Review
+                    </button>
+                </form>
+                
+                <!-- Success Message -->
+                <div id="success-message" class="hidden mt-6 p-4 bg-green-600/20 border border-green-600 rounded-lg">
+                    <h3 class="text-green-400 font-semibold mb-2">Submission Received! ✓</h3>
+                    <p class="text-gray-300 text-sm">
+                        Thank you for sharing your project! Your submission is now pending admin approval. 
+                        Once approved, it will be visible in our gallery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Notification System -->
+    <div id="notification" class="fixed top-20 right-4 px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+        <span id="notification-text"></span>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('You must be signed in to upload models');
+                window.location.href = 'login.html?redirect=submit-model.html';
+                return;
+            }
+            
+            // Initialize license listeners
+            initializeLicenseListeners();
+            
+            // Initialize tags input
+            initializeTagsInput();
+            
+            // Initialize drag and drop
+            initializeDragAndDrop();
+        });
+        
+        let selectedImages = [];
+        let selectedModelFiles = [];
+        let selectedDocFiles = [];
+        let selectedTags = [];
+        
+        // Drag and Drop functionality
+        function initializeDragAndDrop() {
+            // Model files drag and drop
+            setupDragDrop('model-drop-area', 'model-files', handleModelFilesSelect);
+            
+            // Documentation files drag and drop
+            setupDragDrop('docs-drop-area', 'docs-files', handleDocsSelect);
+            
+            // Images drag and drop
+            setupDragDrop('image-drop-area', 'images', handleImageSelect);
+        }
+        
+        function setupDragDrop(dropAreaId, inputId, handleFunction) {
+            const dropArea = document.getElementById(dropAreaId);
+            const fileInput = document.getElementById(inputId);
+            
+            // Prevent defaults for drag events
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // Highlight drop area when dragging over
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, () => {
+                    dropArea.classList.add('drag-over');
+                }, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, () => {
+                    dropArea.classList.remove('drag-over');
+                }, false);
+            });
+            
+            // Handle dropped files
+            dropArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                fileInput.files = files;
+                handleFunction({ target: fileInput });
+            }, false);
+            
+            // Handle click to browse
+            fileInput.addEventListener('change', handleFunction);
+        }
+        
+        // Tags functionality
+        function initializeTagsInput() {
+            const tagsInput = document.getElementById('tags');
+            tagsInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addTag(this.value.trim());
+                    this.value = '';
+                }
+            });
+        }
+        
+        function addTag(tag) {
+            if (!tag || selectedTags.length >= 10) return;
+            if (selectedTags.includes(tag)) return;
+            
+            selectedTags.push(tag);
+            renderTags();
+        }
+        
+        function removeTag(index) {
+            selectedTags.splice(index, 1);
+            renderTags();
+        }
+        
+        function renderTags() {
+            const container = document.getElementById('tags-container');
+            container.innerHTML = selectedTags.map((tag, index) => `
+                <span class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-600 text-white rounded-full text-sm">
+                    ${tag}
+                    <button type="button" onclick="removeTag(${index})" class="hover:text-red-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </span>
+            `).join('');
+        }
+        
+        // License functionality
+        function initializeLicenseListeners() {
+            const adaptationsInputs = document.querySelectorAll('input[name="license-adaptations"]');
+            const commercialInputs = document.querySelectorAll('input[name="license-commercial"]');
+            const redistributeInputs = document.querySelectorAll('input[name="license-redistribute"]');
+            
+            [...adaptationsInputs, ...commercialInputs, ...redistributeInputs].forEach(input => {
+                input.addEventListener('change', updateLicenseType);
+            });
+        }
+        
+        function updateLicenseType() {
+            const adaptations = document.querySelector('input[name="license-adaptations"]:checked').value;
+            const commercial = document.querySelector('input[name="license-commercial"]:checked').value;
+            const redistribute = document.querySelector('input[name="license-redistribute"]:checked').value;
+            
+            let licenseType = 'Standard Digital File License';
+            
+            if (adaptations === 'yes' && commercial === 'yes' && redistribute === 'yes') {
+                licenseType = 'Creative Commons - Attribution (CC BY)';
+            } else if (adaptations === 'share-alike' && commercial === 'no' && redistribute === 'yes') {
+                licenseType = 'Creative Commons - Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)';
+            } else if (adaptations === 'no' && commercial === 'no' && redistribute === 'no') {
+                licenseType = 'Standard Digital File License (No derivatives)';
+            } else if (adaptations === 'yes' && commercial === 'no' && redistribute === 'yes') {
+                licenseType = 'Creative Commons - Attribution-NonCommercial (CC BY-NC)';
+            } else if (adaptations === 'no' && commercial === 'yes' && redistribute === 'yes') {
+                licenseType = 'Creative Commons - Attribution-NoDerivatives (CC BY-ND)';
+            }
+            
+            document.getElementById('license-type').textContent = licenseType;
+        }
+        
+        function handleModelFilesSelect(event) {
+            const files = Array.from(event.target.files);
+            selectedModelFiles = [];
+            
+            const container = document.getElementById('model-files-list');
+            container.innerHTML = '';
+            
+            if (files.length === 0) return;
+            container.classList.remove('hidden');
+            
+            files.forEach((file, index) => {
+                if (file.size > 50 * 1024 * 1024) {
+                    showNotification(`${file.name} exceeds 50MB limit`, 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedModelFiles.push({
+                        name: file.name,
+                        size: file.size,
+                        type: file.type || 'application/octet-stream',
+                        data: e.target.result
+                    });
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-list-item';
+                    fileItem.innerHTML = `
+                        <div class="file-info">
+                            <div class="file-icon">📦</div>
+                            <div class="file-details">
+                                <div class="file-name">${file.name}</div>
+                                <div class="file-size">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeModelFile(${index})" class="text-red-400 hover:text-red-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    `;
+                    container.appendChild(fileItem);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function handleDocsSelect(event) {
+            const files = Array.from(event.target.files);
+            selectedDocFiles = [];
+            
+            const container = document.getElementById('docs-files-list');
+            container.innerHTML = '';
+            
+            if (files.length === 0) return;
+            container.classList.remove('hidden');
+            
+            files.forEach((file, index) => {
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification(`${file.name} exceeds 10MB limit`, 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedDocFiles.push({
+                        name: file.name,
+                        size: file.size,
+                        type: file.type || 'application/octet-stream',
+                        data: e.target.result
+                    });
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-list-item';
+                    fileItem.innerHTML = `
+                        <div class="file-info">
+                            <div class="file-icon">📄</div>
+                            <div class="file-details">
+                                <div class="file-name">${file.name}</div>
+                                <div class="file-size">${(file.size / 1024).toFixed(2)} KB</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeDocFile(${index})" class="text-red-400 hover:text-red-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    `;
+                    container.appendChild(fileItem);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function removeModelFile(index) {
+            selectedModelFiles.splice(index, 1);
+            const container = document.getElementById('model-files-list');
+            container.children[index].remove();
+            
+            if (selectedModelFiles.length === 0) {
+                container.classList.add('hidden');
+                document.getElementById('model-files').value = '';
+            }
+        }
+        
+        function removeDocFile(index) {
+            selectedDocFiles.splice(index, 1);
+            const container = document.getElementById('docs-files-list');
+            container.children[index].remove();
+            
+            if (selectedDocFiles.length === 0) {
+                container.classList.add('hidden');
+                document.getElementById('docs-files').value = '';
+            }
+        }
+        
+        function handleImageSelect(event) {
+            const files = Array.from(event.target.files);
+            
+            if (files.length > 5) {
+                showNotification('Maximum 5 images allowed', 'error');
+                event.target.value = '';
+                return;
+            }
+            
+            selectedImages = [];
+            const previewContainer = document.getElementById('image-previews');
+            previewContainer.innerHTML = '';
+            previewContainer.classList.remove('hidden');
+            
+            files.forEach((file, index) => {
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification(`Image ${index + 1} exceeds 5MB limit`, 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedImages.push(e.target.result);
+                    
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'preview-item';
+                    previewItem.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview ${index + 1}">
+                        <button type="button" onclick="removeImage(${index})">×</button>
+                    `;
+                    previewContainer.appendChild(previewItem);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            const previewContainer = document.getElementById('image-previews');
+            previewContainer.children[index].remove();
+            
+            if (selectedImages.length === 0) {
+                previewContainer.classList.add('hidden');
+                document.getElementById('images').value = '';
+            }
+        }
+        
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            if (selectedModelFiles.length === 0) {
+                showNotification('Please upload at least one 3D model file', 'error');
+                return;
+            }
+            
+            if (selectedImages.length === 0) {
+                showNotification('Please select at least one image', 'error');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            // Get logged-in user data
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            // Get license info
+            const adaptations = document.querySelector('input[name="license-adaptations"]:checked').value;
+            const commercial = document.querySelector('input[name="license-commercial"]:checked').value;
+            const redistribute = document.querySelector('input[name="license-redistribute"]:checked').value;
+            const licenseType = document.getElementById('license-type').textContent;
+            
+            const formData = {
+                projectName: document.getElementById('project-name').value,
+                description: document.getElementById('description').value,
+                modelOrigin: document.querySelector('input[name="model-origin"]:checked').value,
+                category: document.getElementById('category').value,
+                tags: selectedTags,
+                license: {
+                    adaptations,
+                    commercial,
+                    redistribute,
+                    type: licenseType
+                },
+                modelFiles: selectedModelFiles,
+                documentation: selectedDocFiles,
+                images: selectedImages,
+                submittedBy: user.name || user.email || 'Anonymous',
+                email: user.email || '',
+                phone: user.phone || ''
+            };
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/submissions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showNotification('Submission sent successfully!', 'success');
+                    document.getElementById('submission-form').reset();
+                    document.getElementById('image-previews').classList.add('hidden');
+                    document.getElementById('image-previews').innerHTML = '';
+                    selectedImages = [];
+                    
+                    document.getElementById('success-message').classList.remove('hidden');
+                    document.getElementById('submission-form').classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'models.html';
+                    }, 3000);
+                } else {
+                    showNotification(data.error || 'Failed to submit', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit for Review';
+                }
+            } catch (error) {
+                console.error('Error submitting:', error);
+                showNotification('Error submitting. Please try again.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit for Review';
+            }
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            
+            notification.classList.remove('bg-red-600', 'bg-green-600', 'bg-blue-600');
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-600');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-600');
+            } else {
+                notification.classList.add('bg-blue-600');
+            }
+            
+            notification.style.transform = 'translateX(0)';
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

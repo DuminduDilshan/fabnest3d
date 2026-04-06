@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification - FABNEST 3D</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0C0E12;
+            --neon-cyan: #00FFFF;
+            --neon-magenta: #FF00FF;
+            --accent-blue: #00AEEF;
+            --highlight-purple: #9C27FF;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .verify-container {
+            background: rgba(27, 30, 37, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .neon-button {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .neon-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+
+        .neon-text {
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 255, 255, 0.1);
+            border-top: 4px solid var(--neon-cyan);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            color: #00ff88;
+        }
+
+        .error-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            color: #ff6b9d;
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-container">
+        <!-- Logo -->
+        <div class="mb-8">
+            <img src="logotrans.png" alt="FABNEST 3D" class="h-16 w-auto mx-auto mb-4">
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingState">
+            <div class="spinner"></div>
+            <h2 class="text-2xl font-bold neon-text mb-4">Verifying Your Email...</h2>
+            <p class="text-gray-400 text-sm">Please wait while we verify your email address.</p>
+        </div>
+
+        <!-- Success State -->
+        <div id="successState" style="display: none;">
+            <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h2 class="text-2xl font-bold text-green-400 mb-4">Email Verified Successfully! ✅</h2>
+            <p class="text-gray-400 text-sm mb-6">
+                Your email has been verified. You can now access all FABNEST 3D features!
+            </p>
+            <a href="dashboard.html" class="neon-button">
+                Go to Dashboard
+            </a>
+            <div class="mt-4">
+                <a href="login.html" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                    Or login here
+                </a>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" style="display: none;">
+            <svg class="error-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h2 class="text-2xl font-bold text-red-400 mb-4">Verification Failed</h2>
+            <p class="text-gray-400 text-sm mb-2" id="errorMessage">
+                The verification link is invalid or has expired.
+            </p>
+            <p class="text-gray-500 text-xs mb-6">
+                Verification links expire after 24 hours for security purposes.
+            </p>
+            <a href="resend-verification.html" class="neon-button">
+                Resend Verification Email
+            </a>
+            <div class="mt-4">
+                <a href="login.html" class="text-cyan-400 hover:text-cyan-300 text-sm">
+                    Back to Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Already Verified State -->
+        <div id="alreadyVerifiedState" style="display: none;">
+            <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">Already Verified! ✓</h2>
+            <p class="text-gray-400 text-sm mb-6">
+                This email address has already been verified. You're all set!
+            </p>
+            <a href="dashboard.html" class="neon-button">
+                Go to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Get token from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const verificationToken = urlParams.get('token');
+
+        async function verifyEmail() {
+            if (!verificationToken) {
+                showError('No verification token found in URL.');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/auth/verify-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: verificationToken })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    if (data.alreadyVerified) {
+                        showAlreadyVerified();
+                    } else {
+                        showSuccess();
+                    }
+                } else {
+                    showError(data.error || 'Verification failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                showError('Connection error. Please make sure the server is running.');
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('successState').style.display = 'block';
+        }
+
+        function showError(message) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorState').style.display = 'block';
+        }
+
+        function showAlreadyVerified() {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('alreadyVerifiedState').style.display = 'block';
+        }
+
+        // Auto-verify on page load
+        verifyEmail();
+    </script>
+</body>
+</html>

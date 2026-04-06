@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FABNEST 3D - Quick Setup Visual Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0C0E12;
+            color: white;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #00FFFF;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #FF00FF;
+            margin-bottom: 40px;
+        }
+        .step {
+            background: rgba(27, 30, 37, 0.8);
+            border: 2px solid #00FFFF;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #00FFFF, #00AEEF);
+            color: #0C0E12;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .step-title {
+            display: inline-block;
+            vertical-align: middle;
+            font-size: 24px;
+            color: #00FFFF;
+        }
+        .code-box {
+            background: #000;
+            border: 1px solid #00FFFF;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #00FF00;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00FFFF;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .success {
+            color: #00ff88;
+        }
+        .warning {
+            color: #ffc107;
+        }
+        .error {
+            color: #ff6b9d;
+        }
+        .highlight {
+            background: rgba(255, 0, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 5px;
+            color: #FF00FF;
+        }
+        .credentials {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00FFFF, #00AEEF);
+            color: #0C0E12;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 10px;
+            margin: 10px 0;
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 4px solid #00FFFF;
+            padding-left: 20px;
+        }
+        .checklist li:before {
+            content: "✅ ";
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FABNEST 3D Setup Guide</h1>
+        <p class="subtitle">Complete Login System with Role-Based Access</p>
+
+        <!-- Step 1 -->
+        <div class="step">
+            <div>
+                <span class="step-number">1</span>
+                <h2 class="step-title">Install Node.js</h2>
+            </div>
+            <p>Download and install Node.js to enable the backend server:</p>
+            <div class="code-box">
+                🌐 Download from: https://nodejs.org/<br>
+                📦 Install LTS version (recommended)<br>
+                🔄 Restart VS Code after installation
+            </div>
+            <p><strong>Verify installation in terminal:</strong></p>
+            <div class="code-box">
+                > node --version<br>
+                > npm --version
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <div>
+                <span class="step-number">2</span>
+                <h2 class="step-title">Install Dependencies</h2>
+            </div>
+            <p>Open terminal in VS Code and run:</p>
+            <div class="code-box">
+                npm install
+            </div>
+            <p>This installs all required packages (Express, SQLite, bcrypt, JWT, etc.)</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <div>
+                <span class="step-number">3</span>
+                <h2 class="step-title">Start Backend Server</h2>
+            </div>
+            <p><strong>Option A - Easy:</strong></p>
+            <div class="code-box">
+                .\start-server.bat
+            </div>
+            <p><strong>Option B - Manual:</strong></p>
+            <div class="code-box">
+                node server.js
+            </div>
+            <p class="success">✅ Keep this terminal running!</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <div>
+                <span class="step-number">4</span>
+                <h2 class="step-title">Start Frontend</h2>
+            </div>
+            <p>Click "Go Live" button in VS Code (bottom right)</p>
+            <p>Browser opens at: <span class="highlight">http://127.0.0.1:5500</span></p>
+        </div>
+
+        <!-- Credentials -->
+        <div class="credentials">
+            <h2 style="color: #ffd700; text-align: center;">🔑 Default Admin Credentials</h2>
+            <div style="text-align: center; font-size: 18px; margin: 20px 0;">
+                <div><strong>Email:</strong> admin@fabnest3d.com</div>
+                <div><strong>Password:</strong> admin123</div>
+            </div>
+            <p style="text-align: center; color: #00ff88;">Use these to access the admin panel!</p>
+        </div>
+
+        <!-- Features -->
+        <div class="step">
+            <h2 style="color: #00FFFF; margin-bottom: 20px;">✨ Features Implemented</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Login</h3>
+                    <p>JWT tokens, encrypted passwords</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Role System</h3>
+                    <p>Admin & Customer roles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Customer Dashboard</h3>
+                    <p>View previous orders</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Admin Protection</h3>
+                    <p>Protected admin panel</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Smart Navigation</h3>
+                    <p>Admin link only for admins!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>SQLite Database</h3>
+                    <p>Local data storage</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Link Feature -->
+        <div class="step" style="border-color: #FF00FF;">
+            <h2 style="color: #FF00FF;">⭐ NEW: Smart Admin Link Visibility</h2>
+            <ul class="checklist">
+                <li><strong>Not logged in:</strong> Admin link is HIDDEN</li>
+                <li><strong>Logged in as Customer:</strong> Admin link is HIDDEN</li>
+                <li><strong>Logged in as Admin:</strong> Admin link is VISIBLE</li>
+            </ul>
+            <p style="margin-top: 20px;">The admin link in navigation now only appears when an admin user is logged in. Regular customers and visitors cannot see it!</p>
+        </div>
+
+        <!-- Testing Checklist -->
+        <div class="step">
+            <h2 style="color: #00FFFF; margin-bottom: 20px;">🧪 Testing Checklist</h2>
+            <ul class="checklist">
+                <li>Visit site - no admin link visible</li>
+                <li>Register new customer account</li>
+                <li>Login as customer - no admin link</li>
+                <li>View customer dashboard</li>
+                <li>Try to access admin.html - denied!</li>
+                <li>Logout</li>
+                <li>Login as admin (admin@fabnest3d.com)</li>
+                <li>Admin link NOW visible in navigation!</li>
+                <li>Access admin panel successfully</li>
+                <li>View all orders from all users</li>
+            </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="step" style="text-align: center;">
+            <h2 style="color: #00FFFF; margin-bottom: 20px;">📚 Documentation</h2>
+            <a href="README.md" class="btn">Quick Start</a>
+            <a href="SETUP_GUIDE.md" class="btn">Setup Guide</a>
+            <a href="TESTING_GUIDE.md" class="btn">Testing Guide</a>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 50px; padding: 30px; border-top: 2px solid #00FFFF;">
+            <h3 style="color: #00FFFF;">🎉 You're All Set!</h3>
+            <p style="font-size: 18px;">Your FABNEST 3D site now has a complete authentication system with role-based access control.</p>
+            <p style="color: #00ff88; margin-top: 20px;">The site works normally for visitors, but only logged-in users see their features!</p>
+        </div>
+    </div>
+</body>
+</html>
